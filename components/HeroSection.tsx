@@ -32,9 +32,9 @@ export default function HeroSection() {
       radius: number
       connections: Particle[]
 
-      constructor() {
-        this.x = Math.random() * canvas.width
-        this.y = Math.random() * canvas.height
+      constructor(private canvas: HTMLCanvasElement) {
+        this.x = Math.random() * this.canvas.width
+        this.y = Math.random() * this.canvas.height
         this.vx = (Math.random() - 0.5) * 0.5
         this.vy = (Math.random() - 0.5) * 0.5
         this.radius = Math.random() * 2 + 1
@@ -45,8 +45,8 @@ export default function HeroSection() {
         this.x += this.vx
         this.y += this.vy
 
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1
+        if (this.x < 0 || this.x > this.canvas.width) this.vx *= -1
+        if (this.y < 0 || this.y > this.canvas.height) this.vy *= -1
       }
 
       draw() {
@@ -65,7 +65,7 @@ export default function HeroSection() {
     const particleCount = 80
     
     for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle())
+      particles.push(new Particle(canvas))
     }
 
     // Animation loop
